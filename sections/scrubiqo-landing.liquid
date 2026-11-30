@@ -7,7 +7,7 @@
 <style>
   .sq { --sq-bg:#f6f2ec; --sq-ink:#1d1d1f; --sq-muted:#6b6862; --sq-silver:#c9cacc; --sq-accent:#1d1d1f;
         background:var(--sq-bg); color:var(--sq-ink); font-family:var(--font-body-family); }
-  .sq * { box-sizing:border-box; }
+  .sq * { box-sizing:border-box; } html { scroll-behavior:smooth; }
   .sq-wrap { max-width:1100px; margin:0 auto; padding:0 20px; }
   .sq-sec { padding:56px 0; }
   .sq h1,.sq h2,.sq h3 { font-family:var(--font-heading-family); letter-spacing:.01em; margin:0 0 12px; line-height:1.15; }
@@ -16,6 +16,20 @@
   .sq-btn { display:inline-block; background:var(--sq-accent); color:#fff; padding:16px 34px; border-radius:999px;
             text-decoration:none; font-weight:600; border:0; cursor:pointer; font-size:1rem; }
   .sq-btn:hover { opacity:.88; }
+  .sq-buy { margin:20px 0 0; }
+  .sq-opt { display:block; margin-bottom:10px; cursor:pointer; }
+  .sq-opt input { position:absolute; opacity:0; }
+  .sq-opt-box { position:relative; display:flex; justify-content:space-between; align-items:center; gap:12px; background:#fff; border:2px solid #e5e1da; border-radius:14px; padding:16px; }
+  .sq-opt input:checked + .sq-opt-box { border-color:var(--sq-ink); box-shadow:0 0 0 1px var(--sq-ink); }
+  .sq-opt-main strong { display:block; color:var(--sq-ink); } .sq-opt-main small { color:var(--sq-muted); }
+  .sq-opt-price { text-align:right; font-weight:700; color:var(--sq-ink); }
+  .sq-opt-price s { display:block; font-weight:400; font-size:.85rem; color:var(--sq-muted); }
+  .sq-opt-price b { display:block; font-size:.8rem; color:#1a7f4b; }
+  .sq-flag { position:absolute; top:-10px; left:14px; background:var(--sq-ink); color:#fff; font-style:normal; font-size:.7rem; padding:2px 10px; border-radius:999px; }
+  .sq-flag-alt { background:#1a7f4b; }
+  .sq-btn-block { display:block; width:100%; text-align:center; margin-top:14px; padding:18px; font-size:1.1rem; }
+  .sq-note { text-align:center; font-size:.85rem; margin:10px 0 0; }
+
   .sq-hero { display:grid; gap:28px; align-items:center; }
   .sq-hero img { width:100%; height:auto; border-radius:20px; display:block; }
   .sq-price { font-size:1.5rem; font-weight:700; color:var(--sq-ink); margin:14px 0; }
@@ -52,8 +66,29 @@
       <h1>{{ section.settings.headline }}</h1>
       <p>{{ section.settings.subheadline }}</p>
       {%- if product != blank -%}
-        <div class="sq-price">{{ product.price | money }}{% if product.compare_at_price > product.price %}<s>{{ product.compare_at_price | money }}</s>{% endif %}</div>
-        <a class="sq-btn" href="{{ product.url }}">{{ section.settings.cta }}</a>
+        <form id="buy" class="sq-buy" action="/cart/add" method="post">
+          <input type="hidden" name="return_to" value="/checkout">
+          <input type="hidden" name="quantity" value="1">
+          {%- for variant in product.variants -%}
+            {%- assign units = variant.option1 | split: ' ' | first | plus: 0 -%}
+            {%- if units < 1 -%}{%- assign units = 1 -%}{%- endif -%}
+            <label class="sq-opt">
+              <input type="radio" name="id" value="{{ variant.id }}" {% if forloop.index == 2 or forloop.length == 1 %}checked{% endif %}{% unless variant.available %} disabled{% endunless %}>
+              <span class="sq-opt-box">
+                {%- if forloop.index == 2 -%}<em class="sq-flag">Most popular</em>{%- elsif forloop.index == 3 -%}<em class="sq-flag sq-flag-alt">Best value</em>{%- endif -%}
+                <span class="sq-opt-main"><strong>{{ units }} {% if units == 1 %}Scrubiqo{% else %}Scrubiqos{% endif %}</strong>
+                  {%- if units > 1 -%}<small>{{ variant.price | divided_by: units | money }} each</small>{%- endif -%}</span>
+                <span class="sq-opt-price">{{ variant.price | money }}
+                  {%- if variant.compare_at_price > variant.price -%}
+                    <s>{{ variant.compare_at_price | money }}</s>
+                    <b>Save {{ variant.compare_at_price | minus: variant.price | times: 100 | divided_by: variant.compare_at_price }}%</b>
+                  {%- endif -%}</span>
+              </span>
+            </label>
+          {%- endfor -%}
+          <button type="submit" class="sq-btn sq-btn-block">{{ section.settings.cta }} →</button>
+          <p class="sq-note">🔒 Secure checkout · 30-day returns</p>
+        </form>
       {%- else -%}
         <p><em>Select the product in the theme editor.</em></p>
       {%- endif -%}
@@ -115,12 +150,12 @@
     <div class="sq-dark">
       <h2>{{ section.settings.final_title }}</h2>
       <p>{{ section.settings.final_text }}</p>
-      {%- if product != blank -%}<a class="sq-btn" href="{{ product.url }}">{{ section.settings.cta }} · {{ product.price | money }}</a>{%- endif -%}
+      {%- if product != blank -%}<a class="sq-btn" href="#buy">{{ section.settings.cta }}</a>{%- endif -%}
     </div>
   </div>
 
   {%- if product != blank -%}
-    <div class="sq-sticky"><strong>{{ product.price | money }}</strong><a class="sq-btn" href="{{ product.url }}">{{ section.settings.cta }}</a></div>
+    <div class="sq-sticky"><strong>From {{ product.price | money }}</strong><a class="sq-btn" href="#buy">{{ section.settings.cta }}</a></div>
   {%- endif -%}
 </div>
 
@@ -131,7 +166,7 @@
     { "type": "product", "id": "product", "label": "Product" },
     { "type": "text", "id": "headline", "label": "Headline", "default": "Clean everything. Without the effort." },
     { "type": "textarea", "id": "subheadline", "label": "Subheadline", "default": "The cordless electric cleaning brush with 6 interchangeable heads for your kitchen, bathroom and floors." },
-    { "type": "text", "id": "cta", "label": "Button", "default": "Order now" },
+    { "type": "text", "id": "cta", "label": "Button", "default": "Buy now" },
     { "type": "text", "id": "trust_1", "label": "Trust 1", "default": "Cordless" },
     { "type": "text", "id": "trust_2", "label": "Trust 2", "default": "Waterproof" },
     { "type": "text", "id": "trust_3", "label": "Trust 3", "default": "USB rechargeable" },
