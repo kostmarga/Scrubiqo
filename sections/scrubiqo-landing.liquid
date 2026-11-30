@@ -16,6 +16,14 @@
   .sq-btn { display:inline-block; background:var(--sq-accent); color:#fff; padding:16px 34px; border-radius:999px;
             text-decoration:none; font-weight:600; border:0; cursor:pointer; font-size:1rem; }
   .sq-btn:hover { opacity:.88; }
+  .sq-guarantee { list-style:none; display:grid; gap:12px; margin:0; padding:0; }
+  .sq-guarantee li { background:#fff; border-radius:14px; padding:16px; }
+  .sq-guarantee strong { display:block; color:var(--sq-ink); margin-bottom:4px; }
+  .sq-guarantee span { font-size:.9rem; color:var(--sq-muted); line-height:1.5; }
+  .sq-guarantee a { color:var(--sq-ink); }
+  .sq-caption { text-align:center; font-size:.9rem; margin:-4px 0 0; }
+  @media (min-width:800px){ .sq-guarantee { grid-template-columns:repeat(3,1fr); } }
+
   .sq-compare { width:100%; border-collapse:collapse; background:#fff; border-radius:16px; overflow:hidden; margin-top:24px; font-size:.95rem; }
   .sq-compare th,.sq-compare td { padding:14px 12px; text-align:left; border-bottom:1px solid #eee9e1; vertical-align:top; }
   .sq-compare th:nth-child(2),.sq-compare td:nth-child(2) { background:#f6f2ec; color:#1d1d1f; font-weight:600; }
@@ -110,6 +118,14 @@
     <img src="{{ 'scrubiqo-lifestyle-box.jpg' | asset_url }}" alt="Scrubiqo cordless electric cleaning brush" width="1080" height="1440" fetchpriority="high">
   </div>
 
+  <div class="sq-wrap">
+    <ul class="sq-guarantee">
+      <li><strong>30-day returns</strong><span>Not happy? Return it within 30 days of delivery for a refund. See our <a href="{{ routes.root_url }}policies/refund-policy">refund policy</a>.</span></li>
+      <li><strong>Secure checkout</strong><span>Payments are processed securely through Shopify.</span></li>
+      <li><strong>Real support</strong><span>Questions? Email us and we'll help.</span></li>
+    </ul>
+  </div>
+
   <div class="sq-wrap sq-sec">
     <h2>{{ section.settings.benefits_title }}</h2>
     <div class="sq-grid">
@@ -122,6 +138,7 @@
 
   <div class="sq-wrap sq-sec">
     <h2>{{ section.settings.demo_title }}</h2>
+    <p class="sq-caption">Product photos and demo videos showing Scrubiqo in use.</p>
     <div class="sq-two">
       <figure><video src="{{ 'scrubiqo-burnt-pan.mp4' | asset_url }}" autoplay muted loop playsinline preload="metadata"></video><figcaption>Burnt-on pan</figcaption></figure>
       <figure><video src="{{ 'scrubiqo-stains.mp4' | asset_url }}" autoplay muted loop playsinline preload="metadata"></video><figcaption>Stubborn floor stains</figcaption></figure>
@@ -221,7 +238,7 @@
     { "type": "text", "id": "b4_d", "label": "Description 4", "default": "The spinning head does the scrubbing for you." },
     { "type": "text", "id": "compare_title", "label": "Comparison title", "default": "Scrubiqo vs. scrubbing by hand" },
     { "type": "text", "id": "reviews_title", "label": "Reviews title", "default": "What customers say" },
-    { "type": "text", "id": "demo_title", "label": "Demo title", "default": "See the difference" },
+    { "type": "text", "id": "demo_title", "label": "Demo title", "default": "Real results" },
     { "type": "text", "id": "heads_title", "label": "Heads title", "default": "6 heads. Every job." },
     { "type": "text", "id": "faq_q1", "label": "Question 1", "default": "Is it waterproof?" },
     { "type": "textarea", "id": "faq_a1", "label": "Answer 1", "default": "FILL IN: waterproof rating (e.g. IPX7) confirmed by the supplier." },
