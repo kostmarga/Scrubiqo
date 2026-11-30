@@ -1,6 +1,13 @@
 {
   "sections": {
-    "scrubiqo_landing": { "type": "scrubiqo-landing", "settings": {} }
+    "scrubiqo_landing": {
+      "type": "scrubiqo-landing",
+      "settings": {
+        "product": "scrubiqo-cordless-electric-cleaning-brush-with-6-heads"
+      }
+    }
   },
-  "order": ["scrubiqo_landing"]
+  "order": [
+    "scrubiqo_landing"
+  ]
 }
