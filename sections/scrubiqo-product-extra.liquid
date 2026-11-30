@@ -1,0 +1,46 @@
+<style>
+  .sqp{background:#f6f2ec;padding:48px 0;color:#1d1d1f}
+  .sqp-wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  .sqp h2{font-family:var(--font-heading-family);text-align:center;font-size:clamp(1.5rem,4vw,2.1rem);margin:0 0 24px}
+  .sqp-row{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+  .sqp-row div{background:#fff;border-radius:16px;padding:20px 14px;text-align:center}
+  .sqp-row strong{display:block;margin-bottom:6px}.sqp-row span{font-size:.9rem;color:#6b6862}
+  .sqp-media{display:grid;gap:14px;margin-top:20px}
+  .sqp-media video,.sqp-media img{width:100%;border-radius:16px;display:block}
+  .sqp details{background:#fff;border-radius:14px;padding:16px 18px;margin:0 auto 10px;max-width:760px}
+  .sqp summary{cursor:pointer;font-weight:600}.sqp details p{margin:10px 0 0;color:#6b6862;line-height:1.6}
+  @media(min-width:800px){.sqp-row{grid-template-columns:repeat(4,1fr)}.sqp-media{grid-template-columns:1fr 1fr}}
+</style>
+<div class="sqp">
+  <div class="sqp-wrap">
+    <h2>{{ section.settings.title }}</h2>
+    <div class="sqp-row">
+      <div><strong>Ασύρματη</strong><span>Χωρίς καλώδια, οπουδήποτε.</span></div>
+      <div><strong>Αδιάβροχη</strong><span>Για χρήση με νερό και σαπούνι.</span></div>
+      <div><strong>6 κεφαλές</strong><span>Για κάθε επιφάνεια.</span></div>
+      <div><strong>Φόρτιση USB</strong><span>Εύκολη και γρήγορη.</span></div>
+    </div>
+    <div class="sqp-media">
+      <video src="{{ 'scrubiqo-burnt-pan.mp4' | asset_url }}" autoplay muted loop playsinline preload="metadata"></video>
+      <img src="{{ 'scrubiqo-shower.jpg' | asset_url }}" alt="Καθαρισμός τζαμιού ντουζιέρας" loading="lazy" width="1080" height="1080">
+    </div>
+  </div>
+  <div class="sqp-wrap" style="margin-top:40px">
+    <h2>Συχνές ερωτήσεις</h2>
+    {%- for i in (1..3) -%}
+      {%- assign qk = 'q' | append: i -%}{%- assign ak = 'a' | append: i -%}
+      {%- if section.settings[qk] != blank -%}<details><summary>{{ section.settings[qk] }}</summary><p>{{ section.settings[ak] }}</p></details>{%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>
+{% schema %}
+{"name":"Scrubiqo product extra","settings":[
+{"type":"text","id":"title","label":"Τίτλος","default":"Γιατί Scrubiqo"},
+{"type":"text","id":"q1","label":"Ερώτηση 1","default":"Είναι αδιάβροχη;"},
+{"type":"textarea","id":"a1","label":"Απάντηση 1","default":"ΣΥΜΠΛΗΡΩΣΕ: βαθμός αδιαβροχίας από τον προμηθευτή."},
+{"type":"text","id":"q2","label":"Ερώτηση 2","default":"Πόσο κρατάει η μπαταρία;"},
+{"type":"textarea","id":"a2","label":"Απάντηση 2","default":"ΣΥΜΠΛΗΡΩΣΕ: χρόνος λειτουργίας και φόρτισης."},
+{"type":"text","id":"q3","label":"Ερώτηση 3","default":"Ποια κεφαλή χρησιμοποιώ για καμένα τηγάνια;"},
+{"type":"textarea","id":"a3","label":"Απάντηση 3","default":"Τη συρμάτινη κεφαλή inox. Για γυαλί και ευαίσθητες επιφάνειες χρησιμοποίησε τη μαλακή κεφαλή."}
+],"presets":[{"name":"Scrubiqo product extra"}]}
+{% endschema %}

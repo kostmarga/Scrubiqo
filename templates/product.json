@@ -3,18 +3,23 @@
     "main": {
       "type": "main-product",
       "blocks": {
-        "vendor": {
-          "type": "text",
-          "settings": {
-            "text": "{{ product.vendor }}",
-            "text_style": "uppercase"
-          }
-        },
         "title": {
           "type": "title"
         },
         "price": {
           "type": "price"
+        },
+        "icons": {
+          "type": "icon-with-text",
+          "settings": {
+            "layout": "horizontal",
+            "heading_1": "Ασύρματη",
+            "icon_1": "lightning_bolt",
+            "heading_2": "Αδιάβροχη",
+            "icon_2": "washing",
+            "heading_3": "Πολλές επιφάνειες",
+            "icon_3": "check_mark"
+          }
         },
         "variant_picker": {
           "type": "variant_picker",
@@ -30,56 +35,68 @@
           "type": "buy_buttons",
           "settings": {
             "show_dynamic_checkout": true,
-            "show_gift_card_recipient": true
+            "show_gift_card_recipient": false
+          }
+        },
+        "shipping": {
+          "type": "text",
+          "settings": {
+            "text": "<p>🚚 Γρήγορη αποστολή · 🔒 Ασφαλής πληρωμή</p>",
+            "text_style": "body"
           }
         },
         "description": {
           "type": "description"
         },
-        "share": {
-          "type": "share",
+        "tab_box": {
+          "type": "collapsible_tab",
           "settings": {
-            "share_label": "Share"
+            "heading": "Τι περιλαμβάνεται",
+            "icon": "box",
+            "content": "<ul><li>1 × Scrubiqo ασύρματη ηλεκτρική βούρτσα</li><li>6 × εναλλάξιμες κεφαλές</li><li>1 × βάση κεφαλών</li><li>1 × καλώδιο φόρτισης USB</li></ul>"
+          }
+        },
+        "tab_ship": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Αποστολή & επιστροφές",
+            "icon": "truck",
+            "content": "<p>ΣΥΜΠΛΗΡΩΣΕ: χρόνος παράδοσης και πολιτική επιστροφών.</p>"
           }
         }
       },
       "block_order": [
-        "vendor",
         "title",
         "price",
+        "icons",
         "variant_picker",
         "quantity_selector",
         "buy_buttons",
+        "shipping",
         "description",
-        "share"
+        "tab_box",
+        "tab_ship"
       ],
       "settings": {
         "enable_sticky_info": true,
         "color_scheme": "scheme-1",
         "media_position": "left",
-        "gallery_layout": "stacked",
+        "gallery_layout": "thumbnail",
         "media_size": "large",
         "constrain_to_viewport": true,
-        "media_fit": "contain",
+        "media_fit": "cover",
         "image_zoom": "lightbox",
-        "mobile_thumbnails": "hide",
-        "hide_variants": true,
-        "enable_video_looping": false,
+        "mobile_thumbnails": "show",
+        "hide_variants": false,
+        "enable_video_looping": true,
         "padding_top": 36,
         "padding_bottom": 12
-      }
-    },
-    "disclosures": {
-      "type": "disclosures",
-      "settings": {
-        "padding_top": 36,
-        "padding_bottom": 0
       }
     },
     "related-products": {
       "type": "related-products",
       "settings": {
-        "heading": "You may also like",
+        "heading": "Μπορεί να σου αρέσει επίσης",
         "heading_size": "h2",
         "products_to_show": 4,
         "columns_desktop": 4,
@@ -93,11 +110,15 @@
         "padding_top": 36,
         "padding_bottom": 28
       }
+    },
+    "extra": {
+      "type": "scrubiqo-product-extra",
+      "settings": {}
     }
   },
   "order": [
     "main",
-    "disclosures",
+    "extra",
     "related-products"
   ]
 }
