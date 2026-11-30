@@ -31,6 +31,7 @@
   .sq-reviews { display:grid; gap:14px; margin-top:24px; }
   .sq-review { background:#fff; border-radius:16px; padding:20px; margin:0; }
   .sq-stars { color:#e0a100; letter-spacing:2px; margin-bottom:8px; }
+  .sq-review-img img { width:100%; height:auto; border-radius:12px; margin-bottom:12px; display:block; }
   .sq-review blockquote { margin:0 0 10px; line-height:1.6; color:var(--sq-ink); }
   .sq-review figcaption { font-size:.85rem; color:var(--sq-muted); }
   @media (min-width:800px){ .sq-reviews { grid-template-columns:repeat(3,1fr); } }
@@ -183,6 +184,7 @@
       {%- for block in section.blocks -%}
         <figure class="sq-review" {{ block.shopify_attributes }}>
           <div class="sq-stars" aria-label="{{ block.settings.rating }} out of 5 stars">{% for i in (1..5) %}{% if i <= block.settings.rating %}★{% else %}☆{% endif %}{% endfor %}</div>
+          {%- if block.settings.image != blank -%}<div class="sq-review-img">{{ block.settings.image | image_url: width: 600 | image_tag: loading: 'lazy', alt: block.settings.name }}</div>{%- endif -%}
           <blockquote>{{ block.settings.text }}</blockquote>
           <figcaption>{{ block.settings.name }}{% if block.settings.verified %} · Verified buyer{% endif %}</figcaption>
         </figure>
@@ -255,6 +257,7 @@
     { "type": "review", "name": "Review", "settings": [
       { "type": "range", "id": "rating", "label": "Rating", "min": 1, "max": 5, "step": 1, "default": 5 },
       { "type": "textarea", "id": "text", "label": "Review text (only real customer reviews)" },
+      { "type": "image_picker", "id": "image", "label": "Customer photo (only with the customer's permission)" },
       { "type": "text", "id": "name", "label": "Customer name" },
       { "type": "checkbox", "id": "verified", "label": "Verified buyer", "default": true }
     ] }

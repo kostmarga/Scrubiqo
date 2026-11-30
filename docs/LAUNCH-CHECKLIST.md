@@ -45,3 +45,6 @@ Admin: https://admin.shopify.com/store/scrubiqo
 - Pages: About us, Contact, Refund Policy, Shipping Policy, Privacy Policy, Terms of Service (not visible)
 - Policy drafts live in `docs/content/*.html`. Replace every `[...]` before publishing. Have them reviewed; they are not legal advice.
 - Still manual: store currency → USD, footer menu links, Settings → Policies (paste the same text), tax, shipping rates, payments, publish theme/product/pages.
+
+## ⚠ Before launch: remove TEST reviews
+The unpublished Shopify theme "Scrubiqo" contains 3 sample reviews labeled `[TEST]` (Customize → Scrubiqo landing → Review blocks) to check the layout. They are NOT in this repo. Delete them and only add real customer reviews.
