@@ -13,11 +13,11 @@
           "type": "icon-with-text",
           "settings": {
             "layout": "horizontal",
-            "heading_1": "Ασύρματη",
+            "heading_1": "Cordless",
             "icon_1": "lightning_bolt",
-            "heading_2": "Αδιάβροχη",
+            "heading_2": "Waterproof",
             "icon_2": "washing",
-            "heading_3": "Πολλές επιφάνειες",
+            "heading_3": "Multi-surface",
             "icon_3": "check_mark"
           }
         },
@@ -41,7 +41,7 @@
         "shipping": {
           "type": "text",
           "settings": {
-            "text": "<p>🚚 Γρήγορη αποστολή · 🔒 Ασφαλής πληρωμή</p>",
+            "text": "<p>🚚 Fast shipping · 🔒 Secure checkout</p>",
             "text_style": "body"
           }
         },
@@ -51,17 +51,17 @@
         "tab_box": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Τι περιλαμβάνεται",
+            "heading": "What's in the box",
             "icon": "box",
-            "content": "<ul><li>1 × Scrubiqo ασύρματη ηλεκτρική βούρτσα</li><li>6 × εναλλάξιμες κεφαλές</li><li>1 × βάση κεφαλών</li><li>1 × καλώδιο φόρτισης USB</li></ul>"
+            "content": "<ul><li>1 × Scrubiqo cordless electric cleaning brush</li><li>6 × interchangeable brush heads</li><li>1 × head holder</li><li>1 × USB charging cable</li></ul>"
           }
         },
         "tab_ship": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Αποστολή & επιστροφές",
+            "heading": "Shipping & returns",
             "icon": "truck",
-            "content": "<p>ΣΥΜΠΛΗΡΩΣΕ: χρόνος παράδοσης και πολιτική επιστροφών.</p>"
+            "content": "<p>FILL IN: US delivery times and return policy.</p>"
           }
         }
       },
@@ -96,7 +96,7 @@
     "related-products": {
       "type": "related-products",
       "settings": {
-        "heading": "Μπορεί να σου αρέσει επίσης",
+        "heading": "You may also like",
         "heading_size": "h2",
         "products_to_show": 4,
         "columns_desktop": 4,

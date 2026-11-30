@@ -15,5 +15,5 @@ shopify theme push --unpublished --environment development   # upload as new the
 ## Deploy
 Connect this repo in Shopify admin: Online Store → Themes → Add theme → Connect from GitHub → `kostmarga/Scrubiqo`.
 
-## Περιεχόμενο & launch
-Έτοιμα κείμενα στο `docs/content/` και βήματα στο [`docs/LAUNCH-CHECKLIST.md`](docs/LAUNCH-CHECKLIST.md).
+## Content & launch
+Ready-to-paste copy is in `docs/content/` and the steps are in [`docs/LAUNCH-CHECKLIST.md`](docs/LAUNCH-CHECKLIST.md).
