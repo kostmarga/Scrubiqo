@@ -84,11 +84,46 @@
     .sq-two { grid-template-columns:1fr 1fr; } .sq-heads { grid-template-columns:repeat(4,1fr); }
     .sq-sticky { display:none; }
   }
+
+  /* ---- premium polish ---- */
+  .sq { --sq-line:#e8e2d9; --sq-shadow:0 12px 40px -18px rgba(29,29,31,.28); }
+  .sq h1,.sq h2,.sq h3 { font-weight:500; }
+  .sq h1 { font-size:clamp(2.1rem,6.4vw,3.6rem); letter-spacing:-.01em; line-height:1.08; }
+  .sq h2 { letter-spacing:-.005em; }
+  .sq-eyebrow { text-transform:uppercase; letter-spacing:.22em; font-size:.72rem; color:var(--sq-muted); margin:0 0 12px; }
+  .sq-hero > div > p:not(.sq-eyebrow):not(.sq-note) { font-size:1.05rem; }
+  .sq-gallery { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none; border-radius:24px; }
+  .sq-gallery::-webkit-scrollbar { display:none; }
+  .sq .sq-gallery img { width:88%; max-width:none; flex:none; scroll-snap-align:center; aspect-ratio:1/1; object-fit:cover; border-radius:24px; box-shadow:var(--sq-shadow); }
+  @media (min-width:800px){ .sq .sq-gallery img { width:92%; } .sq-hero { gap:56px; } }
+  .sq-opt-box { border:1.5px solid var(--sq-line); border-radius:18px; padding:18px; transition:border-color .2s, box-shadow .2s, transform .2s; }
+  .sq-opt:hover .sq-opt-box { border-color:#bdb6aa; }
+  .sq-opt input:checked + .sq-opt-box { border-color:var(--sq-ink); box-shadow:0 0 0 1px var(--sq-ink), var(--sq-shadow); }
+  .sq-opt input:focus-visible + .sq-opt-box { outline:2px solid #1a7f4b; outline-offset:2px; }
+  .sq-flag { letter-spacing:.06em; text-transform:uppercase; font-size:.62rem; padding:3px 11px; }
+  .sq-btn { letter-spacing:.02em; box-shadow:0 10px 24px -12px rgba(29,29,31,.6); transition:transform .15s, opacity .15s; }
+  .sq-btn:hover { opacity:1; transform:translateY(-1px); }
+  .sq-btn:active { transform:translateY(0); }
+  .sq-card { border:1px solid var(--sq-line); border-radius:22px; padding:26px 16px; }
+  .sq-ico { display:inline-flex; width:46px; height:46px; align-items:center; justify-content:center; border-radius:50%; background:var(--sq-bg); margin-bottom:12px; }
+  .sq-ico svg { width:22px; height:22px; fill:none; stroke:var(--sq-ink); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .sq-guarantee li,.sq-heads div,.sq-review,.sq details { border:1px solid var(--sq-line); border-radius:18px; }
+  .sq-compare { border:1px solid var(--sq-line); border-radius:20px; }
+  .sq-demo img,.sq-demo video { border-radius:18px; box-shadow:var(--sq-shadow); }
+  .sq-dark { border-radius:28px; padding:56px 24px; background:linear-gradient(160deg,#1d1d1f,#34343a); }
+  .sq-dark .sq-btn { box-shadow:none; }
+  .sq summary { list-style:none; display:flex; justify-content:space-between; gap:12px; }
+  .sq summary::-webkit-details-marker { display:none; }
+  .sq summary::after { content:"+"; font-weight:400; font-size:1.3rem; line-height:1; color:var(--sq-muted); }
+  .sq details[open] summary::after { content:"–"; }
+  .sq-sticky { background:rgba(255,255,255,.94); backdrop-filter:blur(10px); }
+  @media (prefers-reduced-motion:reduce){ .sq *, html { scroll-behavior:auto; transition:none !important; } }
 </style>
 
 <div class="sq">
   <div class="sq-wrap sq-sec sq-hero">
     <div>
+      <p class="sq-eyebrow">Cordless electric cleaning brush</p>
       <h1>{{ section.settings.headline }}</h1>
       <p>{{ section.settings.subheadline }}</p>
       {%- if product != blank -%}
@@ -122,7 +157,12 @@
         <li>✓ {{ section.settings.trust_1 }}</li><li>✓ {{ section.settings.trust_2 }}</li><li>✓ {{ section.settings.trust_3 }}</li>
       </ul>
     </div>
-    <img src="{{ 'scrubiqo-product-set.jpg' | asset_url }}" alt="Scrubiqo cordless electric cleaning brush" width="1080" height="1080" fetchpriority="high">
+    <div class="sq-gallery" aria-label="Scrubiqo photos">
+      <img src="{{ 'scrubiqo-product-set.jpg' | asset_url }}" alt="Scrubiqo cordless electric cleaning brush with all 6 heads" width="1080" height="1080" fetchpriority="high">
+      <img src="{{ 'scrubiqo-sponge-pan.jpg' | asset_url }}" alt="Cleaning a burnt pan with the sponge head" width="1080" height="1080" loading="lazy">
+      <img src="{{ 'scrubiqo-steel-pot.jpg' | asset_url }}" alt="Scrubbing a pot with the stainless steel head" width="1080" height="1080" loading="lazy">
+      <img src="{{ 'scrubiqo-shower.jpg' | asset_url }}" alt="Cleaning a shower glass wall" width="1080" height="1080" loading="lazy">
+    </div>
   </div>
 
   <div class="sq-wrap">
@@ -136,10 +176,10 @@
   <div class="sq-wrap sq-sec">
     <h2>{{ section.settings.benefits_title }}</h2>
     <div class="sq-grid">
-      <div class="sq-card"><h3>{{ section.settings.b1_t }}</h3><p>{{ section.settings.b1_d }}</p></div>
-      <div class="sq-card"><h3>{{ section.settings.b2_t }}</h3><p>{{ section.settings.b2_d }}</p></div>
-      <div class="sq-card"><h3>{{ section.settings.b3_t }}</h3><p>{{ section.settings.b3_d }}</p></div>
-      <div class="sq-card"><h3>{{ section.settings.b4_t }}</h3><p>{{ section.settings.b4_d }}</p></div>
+      <div class="sq-card"><span class="sq-ico"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><h3>{{ section.settings.b1_t }}</h3><p>{{ section.settings.b1_d }}</p></div>
+      <div class="sq-card"><span class="sq-ico"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span><h3>{{ section.settings.b2_t }}</h3><p>{{ section.settings.b2_d }}</p></div>
+      <div class="sq-card"><span class="sq-ico"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/></svg></span><h3>{{ section.settings.b3_t }}</h3><p>{{ section.settings.b3_d }}</p></div>
+      <div class="sq-card"><span class="sq-ico"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg></span><h3>{{ section.settings.b4_t }}</h3><p>{{ section.settings.b4_d }}</p></div>
     </div>
   </div>
 
