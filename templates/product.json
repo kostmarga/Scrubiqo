@@ -41,7 +41,7 @@
         "shipping": {
           "type": "text",
           "settings": {
-            "text": "<p>🚚 Fast shipping · 🔒 Secure checkout</p>",
+            "text": "🚚 Fast shipping · 🔒 Secure checkout",
             "text_style": "body"
           }
         },
