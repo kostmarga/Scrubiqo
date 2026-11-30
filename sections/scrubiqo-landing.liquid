@@ -1,0 +1,162 @@
+{%- comment -%}
+  Scrubiqo single-product landing page. All copy is editable in the theme editor.
+  Price, variants and cart come from the selected product (set in Shopify admin).
+{%- endcomment -%}
+{%- assign product = section.settings.product -%}
+
+<style>
+  .sq { --sq-bg:#f6f2ec; --sq-ink:#1d1d1f; --sq-muted:#6b6862; --sq-silver:#c9cacc; --sq-accent:#1d1d1f;
+        background:var(--sq-bg); color:var(--sq-ink); font-family:var(--font-body-family); }
+  .sq * { box-sizing:border-box; }
+  .sq-wrap { max-width:1100px; margin:0 auto; padding:0 20px; }
+  .sq-sec { padding:56px 0; }
+  .sq h1,.sq h2,.sq h3 { font-family:var(--font-heading-family); letter-spacing:.01em; margin:0 0 12px; line-height:1.15; }
+  .sq h1 { font-size:clamp(2rem,6vw,3.4rem); } .sq h2 { font-size:clamp(1.6rem,4vw,2.3rem); text-align:center; }
+  .sq p { margin:0 0 14px; line-height:1.6; color:var(--sq-muted); }
+  .sq-btn { display:inline-block; background:var(--sq-accent); color:#fff; padding:16px 34px; border-radius:999px;
+            text-decoration:none; font-weight:600; border:0; cursor:pointer; font-size:1rem; }
+  .sq-btn:hover { opacity:.88; }
+  .sq-hero { display:grid; gap:28px; align-items:center; }
+  .sq-hero img { width:100%; height:auto; border-radius:20px; display:block; }
+  .sq-price { font-size:1.5rem; font-weight:700; color:var(--sq-ink); margin:14px 0; }
+  .sq-price s { color:var(--sq-muted); font-weight:400; font-size:1.1rem; margin-left:8px; }
+  .sq-trust { list-style:none; padding:0; margin:18px 0 0; display:flex; flex-wrap:wrap; gap:8px 18px; font-size:.9rem; color:var(--sq-muted); }
+  .sq-grid { display:grid; gap:18px; grid-template-columns:repeat(2,1fr); margin-top:28px; }
+  .sq-card { background:#fff; border-radius:18px; padding:22px 16px; text-align:center; }
+  .sq-card h3 { font-size:1.05rem; } .sq-card p { font-size:.9rem; margin:0; }
+  .sq-two { display:grid; gap:20px; margin-top:28px; }
+  .sq-two figure { margin:0; } .sq-two img,.sq-two video { width:100%; border-radius:18px; display:block; background:#ddd; }
+  .sq-two figcaption { text-align:center; margin-top:8px; font-size:.9rem; color:var(--sq-muted); }
+  .sq-heads { display:grid; gap:12px; grid-template-columns:repeat(2,1fr); margin-top:24px; }
+  .sq-heads div { background:#fff; border-radius:14px; padding:14px; font-size:.9rem; }
+  .sq-heads strong { display:block; color:var(--sq-ink); margin-bottom:4px; }
+  .sq details { background:#fff; border-radius:14px; padding:16px 18px; margin-bottom:10px; }
+  .sq summary { cursor:pointer; font-weight:600; color:var(--sq-ink); }
+  .sq details p { margin:10px 0 0; }
+  .sq-dark { background:var(--sq-ink); color:#fff; text-align:center; border-radius:24px; padding:44px 22px; }
+  .sq-dark h2 { color:#fff; } .sq-dark p { color:#d8d6d1; max-width:560px; margin:0 auto 22px; }
+  .sq-dark .sq-btn { background:#fff; color:var(--sq-ink); }
+  .sq-sticky { position:fixed; left:0; right:0; bottom:0; z-index:50; background:#fff; border-top:1px solid #e5e1da;
+               padding:10px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .sq-sticky .sq-btn { padding:12px 24px; }
+  @media (min-width:800px) {
+    .sq-hero { grid-template-columns:1fr 1fr; } .sq-grid { grid-template-columns:repeat(4,1fr); }
+    .sq-two { grid-template-columns:1fr 1fr; } .sq-heads { grid-template-columns:repeat(4,1fr); }
+    .sq-sticky { display:none; }
+  }
+</style>
+
+<div class="sq">
+  <div class="sq-wrap sq-sec sq-hero">
+    <div>
+      <h1>{{ section.settings.headline }}</h1>
+      <p>{{ section.settings.subheadline }}</p>
+      {%- if product != blank -%}
+        <div class="sq-price">{{ product.price | money }}{% if product.compare_at_price > product.price %}<s>{{ product.compare_at_price | money }}</s>{% endif %}</div>
+        <a class="sq-btn" href="{{ product.url }}">{{ section.settings.cta }}</a>
+      {%- else -%}
+        <p><em>Επίλεξε το προϊόν στο theme editor.</em></p>
+      {%- endif -%}
+      <ul class="sq-trust">
+        <li>✓ {{ section.settings.trust_1 }}</li><li>✓ {{ section.settings.trust_2 }}</li><li>✓ {{ section.settings.trust_3 }}</li>
+      </ul>
+    </div>
+    <img src="{{ 'scrubiqo-lifestyle-box.jpg' | asset_url }}" alt="Scrubiqo ασύρματη ηλεκτρική βούρτσα καθαρισμού" width="1080" height="1440" fetchpriority="high">
+  </div>
+
+  <div class="sq-wrap sq-sec">
+    <h2>{{ section.settings.benefits_title }}</h2>
+    <div class="sq-grid">
+      <div class="sq-card"><h3>{{ section.settings.b1_t }}</h3><p>{{ section.settings.b1_d }}</p></div>
+      <div class="sq-card"><h3>{{ section.settings.b2_t }}</h3><p>{{ section.settings.b2_d }}</p></div>
+      <div class="sq-card"><h3>{{ section.settings.b3_t }}</h3><p>{{ section.settings.b3_d }}</p></div>
+      <div class="sq-card"><h3>{{ section.settings.b4_t }}</h3><p>{{ section.settings.b4_d }}</p></div>
+    </div>
+  </div>
+
+  <div class="sq-wrap sq-sec">
+    <h2>{{ section.settings.demo_title }}</h2>
+    <div class="sq-two">
+      <figure><video src="{{ 'scrubiqo-burnt-pan.mp4' | asset_url }}" autoplay muted loop playsinline preload="metadata"></video><figcaption>Καμένο τηγάνι</figcaption></figure>
+      <figure><video src="{{ 'scrubiqo-stains.mp4' | asset_url }}" autoplay muted loop playsinline preload="metadata"></video><figcaption>Επίμονοι λεκέδες στο πάτωμα</figcaption></figure>
+      <figure><img src="{{ 'scrubiqo-shower.jpg' | asset_url }}" alt="Καθαρισμός τζαμιού ντουζιέρας" loading="lazy" width="1080" height="1080"></figure>
+      <figure><img src="{{ 'scrubiqo-steel-pot.jpg' | asset_url }}" alt="Καθαρισμός κατσαρόλας με συρμάτινη κεφαλή" loading="lazy" width="1080" height="1080"></figure>
+    </div>
+  </div>
+
+  <div class="sq-wrap sq-sec">
+    <h2>{{ section.settings.heads_title }}</h2>
+    <div class="sq-two" style="align-items:center">
+      <img src="{{ 'scrubiqo-product-set.jpg' | asset_url }}" alt="Scrubiqo με όλες τις κεφαλές" loading="lazy" width="1080" height="1080" style="border-radius:18px;width:100%">
+      <div class="sq-heads" style="grid-template-columns:1fr 1fr">
+        <div><strong>Σκληρή βούρτσα</strong>Πλακάκια, αρμοί, ντουζιέρα</div>
+        <div><strong>Κωνική βούρτσα</strong>Γωνίες και στενά σημεία</div>
+        <div><strong>Μαλακή (chenille)</strong>Ευαίσθητες επιφάνειες, γυαλί</div>
+        <div><strong>Σφουγγάρια</strong>Καθημερινός καθαρισμός</div>
+        <div><strong>Σφουγγάρι + σύρμα</strong>Λίπος σε τηγάνια</div>
+        <div><strong>Συρμάτινη inox</strong>Καμένα σε κατσαρόλες</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sq-wrap sq-sec" style="max-width:760px">
+    <h2>Συχνές ερωτήσεις</h2>
+    <div style="margin-top:24px">
+      {%- for i in (1..4) -%}
+        {%- assign qk = 'faq_q' | append: i -%}{%- assign ak = 'faq_a' | append: i -%}
+        {%- if section.settings[qk] != blank -%}
+          <details><summary>{{ section.settings[qk] }}</summary><p>{{ section.settings[ak] }}</p></details>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <div class="sq-wrap sq-sec">
+    <div class="sq-dark">
+      <h2>{{ section.settings.final_title }}</h2>
+      <p>{{ section.settings.final_text }}</p>
+      {%- if product != blank -%}<a class="sq-btn" href="{{ product.url }}">{{ section.settings.cta }} · {{ product.price | money }}</a>{%- endif -%}
+    </div>
+  </div>
+
+  {%- if product != blank -%}
+    <div class="sq-sticky"><strong>{{ product.price | money }}</strong><a class="sq-btn" href="{{ product.url }}">{{ section.settings.cta }}</a></div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Scrubiqo landing",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Προϊόν" },
+    { "type": "text", "id": "headline", "label": "Τίτλος", "default": "Καθάρισε τα πάντα χωρίς κόπο." },
+    { "type": "textarea", "id": "subheadline", "label": "Υπότιτλος", "default": "Η ασύρματη ηλεκτρική βούρτσα με 6 εναλλάξιμες κεφαλές για κουζίνα, μπάνιο και πάτωμα." },
+    { "type": "text", "id": "cta", "label": "Κουμπί", "default": "Παράγγειλε τώρα" },
+    { "type": "text", "id": "trust_1", "label": "Trust 1", "default": "Ασύρματη" },
+    { "type": "text", "id": "trust_2", "label": "Trust 2", "default": "Αδιάβροχη" },
+    { "type": "text", "id": "trust_3", "label": "Trust 3", "default": "Φόρτιση USB" },
+    { "type": "text", "id": "benefits_title", "label": "Τίτλος οφελών", "default": "Γιατί Scrubiqo" },
+    { "type": "text", "id": "b1_t", "label": "Όφελος 1", "default": "Ασύρματη" },
+    { "type": "text", "id": "b1_d", "label": "Περιγραφή 1", "default": "Καθάρισε οπουδήποτε, χωρίς καλώδια." },
+    { "type": "text", "id": "b2_t", "label": "Όφελος 2", "default": "Αδιάβροχη" },
+    { "type": "text", "id": "b2_d", "label": "Περιγραφή 2", "default": "Ασφαλής για χρήση με νερό και σαπούνι." },
+    { "type": "text", "id": "b3_t", "label": "Όφελος 3", "default": "Πολλές επιφάνειες" },
+    { "type": "text", "id": "b3_d", "label": "Περιγραφή 3", "default": "Πλακάκια, τζάμια, τηγάνια, νεροχύτες." },
+    { "type": "text", "id": "b4_t", "label": "Όφελος 4", "default": "Δυνατός καθαρισμός" },
+    { "type": "text", "id": "b4_d", "label": "Περιγραφή 4", "default": "Η περιστροφή κάνει τη δουλειά για σένα." },
+    { "type": "text", "id": "demo_title", "label": "Τίτλος demo", "default": "Δες τη διαφορά" },
+    { "type": "text", "id": "heads_title", "label": "Τίτλος κεφαλών", "default": "6 κεφαλές, κάθε δουλειά" },
+    { "type": "text", "id": "faq_q1", "label": "Ερώτηση 1", "default": "Είναι αδιάβροχη;" },
+    { "type": "textarea", "id": "faq_a1", "label": "Απάντηση 1", "default": "ΣΥΜΠΛΗΡΩΣΕ: βαθμός αδιαβροχίας (π.χ. IPX7) από τον προμηθευτή." },
+    { "type": "text", "id": "faq_q2", "label": "Ερώτηση 2", "default": "Πόσο κρατάει η μπαταρία;" },
+    { "type": "textarea", "id": "faq_a2", "label": "Απάντηση 2", "default": "ΣΥΜΠΛΗΡΩΣΕ: χρόνος λειτουργίας και φόρτισης." },
+    { "type": "text", "id": "faq_q3", "label": "Ερώτηση 3", "default": "Πόσο γρήγορα γίνεται η παράδοση;" },
+    { "type": "textarea", "id": "faq_a3", "label": "Απάντηση 3", "default": "ΣΥΜΠΛΗΡΩΣΕ: χρόνος παράδοσης." },
+    { "type": "text", "id": "faq_q4", "label": "Ερώτηση 4", "default": "Μπορώ να την επιστρέψω;" },
+    { "type": "textarea", "id": "faq_a4", "label": "Απάντηση 4", "default": "ΣΥΜΠΛΗΡΩΣΕ: πολιτική επιστροφών." },
+    { "type": "text", "id": "final_title", "label": "Τελικός τίτλος", "default": "Έτοιμη να καθαρίζεις πιο εύκολα;" },
+    { "type": "textarea", "id": "final_text", "label": "Τελικό κείμενο", "default": "Ένα εργαλείο, 6 κεφαλές, κάθε επιφάνεια του σπιτιού." }
+  ],
+  "presets": [{ "name": "Scrubiqo landing" }]
+}
+{% endschema %}
