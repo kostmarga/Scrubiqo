@@ -9,7 +9,7 @@
         background:var(--sq-bg); color:var(--sq-ink); font-family:var(--font-body-family); }
   .sq * { box-sizing:border-box; } html { scroll-behavior:smooth; }
   .sq-wrap { max-width:1100px; margin:0 auto; padding:0 20px; }
-  .sq-sec { padding:56px 0; }
+  .sq-sec { padding-top:40px; padding-bottom:40px; }
   .sq h1,.sq h2,.sq h3 { font-family:var(--font-heading-family); letter-spacing:.01em; margin:0 0 12px; line-height:1.15; }
   .sq h1 { font-size:clamp(2rem,6vw,3.4rem); } .sq h2 { font-size:clamp(1.6rem,4vw,2.3rem); text-align:center; }
   .sq p { margin:0 0 14px; line-height:1.6; color:var(--sq-muted); }
@@ -60,6 +60,10 @@
   .sq-card h3 { font-size:1.05rem; } .sq-card p { font-size:.9rem; margin:0; }
   .sq-two { display:grid; gap:20px; margin-top:28px; }
   .sq-two figure { margin:0; } .sq-two img,.sq-two video { width:100%; border-radius:18px; display:block; background:#ddd; }
+  .sq-demo { display:grid; gap:12px; margin-top:24px; grid-template-columns:1fr 1fr; }
+  .sq-demo figure { margin:0; } .sq-demo img,.sq-demo video { width:100%; height:auto; aspect-ratio:3/4; object-fit:cover; border-radius:14px; display:block; background:#ddd; }
+  .sq-demo figcaption { text-align:center; margin-top:6px; font-size:.85rem; color:var(--sq-muted); }
+  @media (min-width:800px){ .sq-demo { grid-template-columns:repeat(4,1fr); } }
   .sq-two figcaption { text-align:center; margin-top:8px; font-size:.9rem; color:var(--sq-muted); }
   .sq-heads { display:grid; gap:12px; grid-template-columns:repeat(2,1fr); margin-top:24px; }
   .sq-heads div { background:#fff; border-radius:14px; padding:14px; font-size:.9rem; }
@@ -73,6 +77,8 @@
   .sq-sticky { position:fixed; left:0; right:0; bottom:0; z-index:50; background:#fff; border-top:1px solid #e5e1da;
                padding:10px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
   .sq-sticky .sq-btn { padding:12px 24px; }
+  .sq-sticky { transition:transform .25s; } .sq-sticky.is-hidden { transform:translateY(110%); }
+  @media (max-width:799px){ .sq { padding-bottom:76px; } }
   @media (min-width:800px) {
     .sq-hero { grid-template-columns:1fr 1fr; } .sq-grid { grid-template-columns:repeat(4,1fr); }
     .sq-two { grid-template-columns:1fr 1fr; } .sq-heads { grid-template-columns:repeat(4,1fr); }
@@ -101,7 +107,7 @@
                 <span class="sq-opt-price">{{ variant.price | money }}
                   {%- if variant.compare_at_price > variant.price -%}
                     <s>{{ variant.compare_at_price | money }}</s>
-                    <b>Save {{ variant.compare_at_price | minus: variant.price | times: 100 | divided_by: variant.compare_at_price }}%</b>
+                    <b>Save {{ variant.compare_at_price | minus: variant.price | times: 100 | divided_by: variant.compare_at_price | floor }}%</b>
                   {%- endif -%}</span>
               </span>
             </label>
@@ -116,7 +122,7 @@
         <li>✓ {{ section.settings.trust_1 }}</li><li>✓ {{ section.settings.trust_2 }}</li><li>✓ {{ section.settings.trust_3 }}</li>
       </ul>
     </div>
-    <img src="{{ 'scrubiqo-lifestyle-box.jpg' | asset_url }}" alt="Scrubiqo cordless electric cleaning brush" width="1080" height="1440" fetchpriority="high">
+    <img src="{{ 'scrubiqo-product-set.jpg' | asset_url }}" alt="Scrubiqo cordless electric cleaning brush" width="1080" height="1080" fetchpriority="high">
   </div>
 
   <div class="sq-wrap">
@@ -140,7 +146,7 @@
   <div class="sq-wrap sq-sec">
     <h2>{{ section.settings.demo_title }}</h2>
     <p class="sq-caption">Product photos and demo videos showing Scrubiqo in use.</p>
-    <div class="sq-two">
+    <div class="sq-demo">
       <figure><video src="{{ 'scrubiqo-burnt-pan.mp4' | asset_url }}" autoplay muted loop playsinline preload="metadata"></video><figcaption>Burnt-on pan</figcaption></figure>
       <figure><video src="{{ 'scrubiqo-stains.mp4' | asset_url }}" autoplay muted loop playsinline preload="metadata"></video><figcaption>Stubborn floor stains</figcaption></figure>
       <figure><img src="{{ 'scrubiqo-shower.jpg' | asset_url }}" alt="Cleaning a shower glass wall" loading="lazy" width="1080" height="1080"></figure>
@@ -151,7 +157,7 @@
   <div class="sq-wrap sq-sec">
     <h2>{{ section.settings.heads_title }}</h2>
     <div class="sq-two" style="align-items:center">
-      <img src="{{ 'scrubiqo-product-set.jpg' | asset_url }}" alt="Scrubiqo with all brush heads" loading="lazy" width="1080" height="1080" style="border-radius:18px;width:100%">
+      <img src="{{ 'scrubiqo-product-set.jpg' | asset_url }}" alt="Scrubiqo with all brush heads" loading="lazy" width="1080" height="1080" style="border-radius:18px;width:100%;height:auto">
       <div class="sq-heads" style="grid-template-columns:1fr 1fr">
         <div><strong>Stiff brush</strong>Tile, grout, shower</div>
         <div><strong>Pointed brush</strong>Corners and tight spots</div>
@@ -217,6 +223,14 @@
     <div class="sq-sticky"><strong>From {{ product.price | money }}</strong><a class="sq-btn" href="#buy">{{ section.settings.cta }}</a></div>
   {%- endif -%}
 </div>
+
+<script>
+  (function(){
+    var buy=document.getElementById('buy'), bar=document.querySelector('.sq-sticky');
+    if(!buy||!bar||!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function(e){ bar.classList.toggle('is-hidden', e[0].isIntersecting); },{threshold:0.2}).observe(buy);
+  })();
+</script>
 
 {% schema %}
 {
