@@ -1,0 +1,6 @@
+# Shopify CLI config — usage: shopify theme dev --environment development
+[environments.development]
+store = "scrubiqo.myshopify.com"
+
+[environments.production]
+store = "scrubiqo.myshopify.com"
