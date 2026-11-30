@@ -37,3 +37,11 @@ Admin: https://admin.shopify.com/store/scrubiqo
 ## 7. Fill in the "FILL IN" placeholders
 - [ ] FAQ on the home and product pages (waterproof rating, battery, shipping, returns)
 - [ ] "Shipping & returns" tab on the product page
+
+---
+## Status (already created in the store, all unpublished/draft)
+- Theme "Scrubiqo" (unpublished) with logo, landing page, product page, header, footer
+- Product "Scrubiqo – Cordless Electric Cleaning Brush with 6 Heads" (Draft, 34.90, 4 photos)
+- Pages: About us, Contact, Refund Policy, Shipping Policy, Privacy Policy, Terms of Service (not visible)
+- Policy drafts live in `docs/content/*.html`. Replace every `[...]` before publishing. Have them reviewed; they are not legal advice.
+- Still manual: store currency → USD, footer menu links, Settings → Policies (paste the same text), tax, shipping rates, payments, publish theme/product/pages.
