@@ -24,9 +24,17 @@
 
     {% if page_description %}
       <meta name="description" content="{{ page_description | escape }}">
+    {% elsif template == 'index' %}
+      <meta name="description" content="Scrubiqo is a cordless electric cleaning brush with 6 interchangeable heads for your kitchen, bathroom and floors. USB rechargeable.">
     {% endif %}
 
     {% render 'meta-tags' %}
+    {%- unless page_image -%}
+      <meta property="og:image" content="https:{{ 'scrubiqo-share.jpg' | asset_url }}">
+      <meta property="og:image:width" content="1200">
+      <meta property="og:image:height" content="630">
+      <meta name="twitter:image" content="https:{{ 'scrubiqo-share.jpg' | asset_url }}">
+    {%- endunless -%}
 
     <script type="module">
       import * as StandardEvents from 'https://cdn.shopify.com/storefront/standard-events.js';

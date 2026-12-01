@@ -266,7 +266,7 @@
       }
     },
     "404": {
-      "title": "Page not found",
+      "title": "We can't find that page",
       "subtext": "404"
     }
   },
