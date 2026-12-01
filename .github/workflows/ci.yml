@@ -1,5 +1,5 @@
 name: CI
-on: workflow_dispatch  # manual only; re-enable push/pull_request once GitHub Actions billing is sorted
+on: [push, pull_request]
 permissions:
   contents: read
 jobs:
