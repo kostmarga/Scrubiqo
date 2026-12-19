@@ -21,7 +21,7 @@ Something not right? Just reply to this email and we'll help. You can also see o
 
 Thank you,
 The Scrubiqo team
-takispapatras123@gmail.com
+scrubiqo.wash@gmail.com
 
 ---
 
