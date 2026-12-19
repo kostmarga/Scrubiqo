@@ -41,7 +41,7 @@
         "shipping": {
           "type": "text",
           "settings": {
-            "text": "🚚 Fast shipping · 🔒 Secure checkout",
+            "text": "🚚 Ships to Greece, the EU & the US · 🔒 Secure checkout",
             "text_style": "body"
           }
         },

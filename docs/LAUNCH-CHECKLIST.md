@@ -34,7 +34,7 @@ Admin: https://admin.shopify.com/store/scrubiqo
 - [ ] Settings → Payments, then place a test order
 - [ ] Custom domain, then remove the storefront password
 
-## 7. Fill in the "FILL IN" placeholders
+## 7. Placeholders (done in the theme; keep checking policies for [..])
 - [ ] FAQ on the home and product pages (waterproof rating, battery, shipping, returns)
 - [ ] "Shipping & returns" tab on the product page
 
@@ -46,5 +46,5 @@ Admin: https://admin.shopify.com/store/scrubiqo
 - Policy drafts live in `docs/content/*.html`. Replace every `[...]` before publishing. Have them reviewed; they are not legal advice.
 - Still manual: store currency → USD, footer menu links, Settings → Policies (paste the same text), tax, shipping rates, payments, publish theme/product/pages.
 
-## ⚠ Before launch: remove TEST reviews
-The unpublished Shopify theme "Scrubiqo" contains 3 sample reviews labeled `[TEST]` (Customize → Scrubiqo landing → Review blocks) to check the layout. They are NOT in this repo. Delete them and only add real customer reviews.
+## Test reviews
+The sample [TEST] reviews have been removed from the theme. Only add real customer reviews.
